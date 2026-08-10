@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import os
 from pathlib import Path
 from typing import Literal, Optional
@@ -33,6 +33,7 @@ def override_wbc_config(
     key_to_value = {
         "INTERFACE": config.interface,
         "ENV_TYPE": config.env_type,
+        "DOMAIN_ID": config.domain_id,
         "VERSION": config.wbc_version,
         "SIMULATOR": config.simulator,
         "SIMULATE_DT": 1 / float(config.sim_frequency),
@@ -71,6 +72,9 @@ def override_wbc_config(
 @dataclass
 class BaseConfig(ArgsConfigTemplate):
     """Base config inherited by all G1 control loops"""
+
+    env_type: Literal["sim", "real"] = field(init=False)
+    domain_id: int = 0
 
     # WBC Configuration
     wbc_version: Literal[tuple(WBC_VERSIONS)] = "gear_wbc"
